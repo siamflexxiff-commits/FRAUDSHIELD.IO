@@ -48,15 +48,17 @@ export default function App() {
         body: JSON.stringify(formData),
       });
 
+      const data = await response.json().catch(() => ({ error: 'Invalid response from server.' }));
+
       if (response.ok) {
         setIsSubmitted(true);
       } else {
-        const data = await response.json();
         setError(data.error || 'Something went wrong. Please try again.');
         setIsSubmitting(false);
       }
     } catch (err) {
-      setError('Failed to connect to server.');
+      console.error('Request Error:', err);
+      setError('Communication error. Please check if the server is running and try again.');
       setIsSubmitting(false);
     }
   };
