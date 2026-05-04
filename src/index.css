@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #dc2626;
+  --color-primary-hover: #b91c1c;
+  --color-background: #050505;
+  --color-card: rgba(24, 24, 27, 0.4);
+  --color-border: #1a1a1a;
+  --color-zinc-500: #71717a;
+  --color-zinc-800: #27272a;
+  --color-zinc-900: #18181b;
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-background)] text-white antialiased font-sans;
+    background-image: 
+      radial-gradient(circle at 50% -20%, #4a0404 0%, transparent 60%),
+      url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9IiNmZmYiIG9wYWNpdHk9IjAuMSIvPjwvc3ZnPg==");
+    background-attachment: fixed;
+  }
+}
+
+.glow-red {
+  box-shadow: 0 0 30px rgba(220, 38, 38, 0.2);
+}
+
+.glass-card {
+  @apply bg-zinc-900/40 border border-zinc-800 backdrop-blur-md rounded-2xl shadow-2xl;
+}
+
+.payment-card {
+  @apply bg-red-950/20 border border-red-600/50 backdrop-blur-xl rounded-2xl relative overflow-hidden;
+}
