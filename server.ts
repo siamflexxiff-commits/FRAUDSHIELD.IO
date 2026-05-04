@@ -1,6 +1,7 @@
 import express from "express";
 import { createServer as createViteServer } from "vite";
 import path from "path";
+import axios from "axios";
 
 async function startServer() {
   const app = express();
@@ -12,11 +13,12 @@ async function startServer() {
   const DISCORD_WEBHOOK_URL = "https://canary.discord.com/api/webhooks/1500760221738467389/So22Dn9YcuR6QOIe_8tDUvv-wUtobRUsfoX1xBdOh5NXudHOgKa5d5mb4sFx8t18l2ho";
 
   app.post("/api/report", async (req, res) => {
+    console.log("Received report request:", req.body);
     try {
       const { fraudsterName, fraudsterNumber, applicantNumber, complaint, transactionId } = req.body;
 
       if (!fraudsterNumber || !applicantNumber || !transactionId) {
-        return res.status(400).json({ error: "Missing required fields" });
+        return res.status(400).json({ error: "Missing required fields: Number and Transaction ID are required." });
       }
 
       const discordPayload = {
@@ -38,20 +40,15 @@ async function startServer() {
         ]
       };
 
-      const response = await fetch(DISCORD_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(discordPayload),
-      });
-
-      if (!response.ok) {
-        throw new Error(`Discord API responded with ${response.status}`);
-      }
+      await axios.post(DISCORD_WEBHOOK_URL, discordPayload);
 
       res.status(200).json({ success: true });
-    } catch (error) {
-      console.error("Error sending to Discord:", error);
-      res.status(500).json({ error: "Failed to process report" });
+    } catch (error: any) {
+      console.error("Error processing report:", error?.response?.data || error?.message || error);
+      res.status(500).json({ 
+        error: "Failed to process report. Please verify your connection and try again.",
+        details: error?.response?.data || error?.message 
+      });
     }
   });
 
